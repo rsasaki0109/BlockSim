@@ -4,7 +4,8 @@ Rust + WebAssembly によるブロック図モデリング・PID 制御実験環
 
 <p align="center">
   <strong>MODEL · SIMULATE · UNDERSTAND</strong><br>
-  <sub>Rust × WebAssembly — ブロックをつなぎ、信号の動きを確かめる。</sub>
+  <sub>Rust × WebAssembly — ブロックをつなぎ、信号の動きを確かめる。</sub><br>
+  <a href="https://rsasaki0109.github.io/BlockSim/"><strong>▶ ブラウザで今すぐ試す（GitHub Pages）</strong></a>
 </p>
 
 <p align="center">
@@ -410,6 +411,8 @@ source scripts/rust-env.sh
 `setup.sh` は Rust がなければ導入し、固定バージョンのツールと lockfile から依存関係を準備して、WASM と GUI をビルドします。管理する Rust と npm キャッシュはチェックアウトの外側（クラウドでは `/workspace/.blocksim-tools`）に置きます。既存のシステム Rust があれば利用します。`BLOCKSIM_TOOL_ROOT` で場所を変更できます。Rust のコマンドを単独で実行するときは `rust-env.sh` を source してください。
 
 `web/src/wasm/` は生成物です。Rust を変更したら `./scripts/build-wasm.sh` を再実行してください。`npm run build` は生成済み WASM を使います。`web/dist/` に静的配信用ファイルを出力します。起動後は `node web/scripts/smoke.mjs` で WASM 計算と表示を確認できます。
+
+`main` への push で `.github/workflows/pages.yml` が WASM と GUI をビルドし、GitHub Pages（https://rsasaki0109.github.io/BlockSim/）へ公開します。リポジトリの Settings → Pages → Source を「GitHub Actions」にしてください。Pages 用ビルドは `cd web && npm run build:pages` で、相対パスの `web/dist/` を出力します。
 
 ブラウザテストは `/usr/bin/chromium` を利用します。別のパスは `CHROMIUM_PATH` で指定できます。システム Chromium がない場合は `cd web && npx playwright install --with-deps chromium` で Playwright のブラウザを導入できます。`--with-deps` の OS パッケージ導入には管理者権限が必要です。
 
