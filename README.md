@@ -9,7 +9,7 @@ Rust + WebAssembly によるブロック図モデリング・PID 制御実験環
 </p>
 
 <p align="center">
-  <a href="docs/media/hero.gif"><img src="docs/media/hero.gif" width="960" alt="BlockSim hero：PID ブロック図、連続・離散混在、ベクトル、サブシステムを実画面で紹介"></a>
+  <a href="https://rsasaki0109.github.io/BlockSim/"><img src="docs/media/hero.gif" width="960" alt="GitHub Pages の公開サイトをそのまま操作：PID Lab の anti-windup 比較、ブロック図エディタでモデル実行、ベクトルのサンプルを読み込んで Scope を表示"></a>
 </p>
 
 <p align="center">

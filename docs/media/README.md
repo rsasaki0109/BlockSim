@@ -4,6 +4,15 @@
 
 波形の線を描く演出は計算結果の紹介用であり、アプリのリアルタイムシミュレーション再生を意味しません。実際のカーソル操作は記録点の値を表示します。機能と数値は [仕様](../graph.md) と [検証記録](../validation.md) を参照してください。
 
+冒頭の `hero.gif` だけは、GitHub Pages の公開サイト（https://rsasaki0109.github.io/BlockSim/）を加工せずに録画しています。ページを iframe で開き、URL を表示したブラウザ風のバーと操作位置のマーカーだけを重ねています。クリックはすべて公開ページへの実操作です。
+
+```bash
+node web/scripts/record-pages-hero.mjs            # 公開サイトから録画
+node web/scripts/record-pages-hero.mjs <URL>      # 別の公開先から録画
+```
+
+録画は1280×800、GIF は960×600、10 fps です。iframe を同じオリジンに置くため、ラッパー HTML はブラウザ内でだけ差し込み、サイトには送りません。
+
 ## 再生成
 
 Chromium、ffmpeg（palettegen / paletteuse）、インストール済みの `web/node_modules` と生成済み WASM が必要です。依存パッケージは追加していません。

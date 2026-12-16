@@ -107,11 +107,7 @@ try {
     manifest.push({file:`${name}.gif`,frames:count,duration_seconds:count/10,bytes:size,width:960,height:737});
     console.log(`${name}: ${count} frames, ${(size/1024).toFixed(0)} KiB`);await rm(frames,{recursive:true});
   }
-  await record('hero',async p=>{await ready(p);await title(p,'MODEL. SIMULATE. UNDERSTAND.','ブロック図、混在時計、ベクトル。ひとつのワークスペースで。','FEATURE REEL');},async p=>{
-    await reveal(p);await sample(p,'mixed');await title(p,'CONTINUOUS × DISCRETE','50 ms PID × 連続プラント × 100 ms 観測','HYBRID');await sleep(1200);
-    await sample(p,'vector');await title(p,'VECTORS, UNDER CONTROL.','各成分を独立に制限。Scope で見える化。','VECTOR');await sleep(1400);
-    await sample(p,'subsystem');await title(p,'SMALL BLOCKS. BIG IDEAS.','サブシステムでモデルを整理。','COMPOSE');await reveal(p);
-  });
+  // hero.gif is recorded from the public site by record-pages-hero.mjs.
   await record('build',async p=>{await ready(p);await p.evaluate(()=>document.body.classList.add('capture-inspector'));await click(p,'graph-empty');await title(p,'BUILD YOUR OWN SIGNAL FLOW.','ブロックを追加 → 接続 → 実 WASM で計算','01 / BUILD');},async p=>{
     for(const kind of ['constant','gain','scope']){await p.evaluate(kind=>{document.getElementById('block-kind').value=kind;document.getElementById('block-add').click();},kind);await sleep(700);if(kind==='constant'){await p.locator('[name="p.value"]').fill('[2]');await p.locator('#block-properties').evaluate(form=>form.requestSubmit());}if(kind==='gain')await gain(p,3);}
     await connect(p,'constant-1','gain-1');await connect(p,'gain-1','scope-1');await run(p);await expect(p.locator('#graph-values')).toContainText('6.00000');await reveal(p);
@@ -734,7 +730,7 @@ try {
     await p.locator('#matrix-comparison-tolerance-absolute').fill('.2');await p.locator('#matrix-comparison-tolerance-enabled').uncheck();await p.locator('#matrix-comparison-tolerance-import').setInputFiles({name:'tolerance-settings.json',mimeType:'application/json',buffer:Buffer.from(settings)});await expect(p.locator('#matrix-comparison-tolerance-state')).toContainText('読み込みました');await title(p,'SAVE THE CRITERION. CHECK IT AGAIN.','有効状態・絶対0.05・相対0.1を復元。同じ区間の判定も一致。','52 / TOLERANCE');assert.equal(await exported('matrix-comparison-tolerance-settings'),settings);await proof(6,7,.05,.1);await cursor(6,0);assert.equal(await exported('matrix-comparison-json'),full);assert.equal(await exported('matrix-comparison-csv'),csv);assert.equal(await exported('graph-run-export'),source);await sleep(1500);
     await writeFile('/tmp/blocksim-matrix-tolerance-validation.json',JSON.stringify({source:'Actual Chromium/WASM Worker; independent direct tolerance comparisons and bilinear recurrence',executed_plan:r.plan,recorded_values:{times:r.times,input:r.input,continuous:r.continuous,discrete:r.discrete},independent_discrete_max_error:error,checks,selected_exceedance:{sample:6,component:0,time:r.times[6],continuous:r.continuous[6][0],discrete:r.discrete[6][0],delta:r.discrete[6][0]-r.continuous[6][0],bound:.05+.1*Math.abs(r.continuous[6][0])},settings_roundtrip_exact:true,invalid_version_refused_with_previous_policy_retained:true,full_exports_and_source_unchanged:true},null,2)+'\n');
   });
-  if(selected.length){const previous=JSON.parse(await readFile(join(MEDIA,'manifest.json'),'utf8'));const updated=new Map(previous.clips.map(clip=>[clip.file,clip]));for(const clip of manifest)updated.set(clip.file,clip);manifest.splice(0,manifest.length,...updated.values());}
+  if(selected.length){const previous=JSON.parse(await readFile(join(MEDIA,'manifest.json'),'utf8'));const updated=new Map(previous.clips.map(clip=>[clip.file,clip]));for(const clip of manifest)updated.set(clip.file,clip);manifest.splice(0,manifest.length,...updated.values());}else{const previous=JSON.parse(await readFile(join(MEDIA,'manifest.json'),'utf8'));const hero=previous.clips.find(clip=>clip.file==='hero.gif');if(hero)manifest.unshift(hero);}
   await writeFile(join(MEDIA,'manifest.json'),JSON.stringify({source:'Real BlockSim Chromium/WASM capture; presentation layout and path reveal only.',fps:10,clips:manifest},null,2)+'\n');
   console.log('Posters:',TMP);
 } finally {

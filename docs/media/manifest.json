@@ -4,11 +4,12 @@
   "clips": [
     {
       "file": "hero.gif",
-      "frames": 120,
-      "duration_seconds": 12,
-      "bytes": 200990,
+      "frames": 257,
+      "duration_seconds": 25.7,
+      "bytes": 2442561,
       "width": 960,
-      "height": 737
+      "height": 600,
+      "source": "https://rsasaki0109.github.io/BlockSim/"
     },
     {
       "file": "build.gif",
